@@ -1,37 +1,29 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import Home from './pages/Home';
+import Cities from './pages/Cities';
+import Details from './pages/Details';
+import Search from './pages/Search';
+import SiteNavbar from './components/SiteNavbar';
+import './index.css';
 
 export default function App() {
-  const [city, setCity] = useState('');
-  const [info, setInfo] = useState(null);
-
-  const search = () => {
-    if (!city.trim()) return;
-    // Placeholder behavior: no external API called yet
-    setInfo({ city: city.trim(), temp: '—', condition: 'Nincs adat (placeholder)' });
-  };
-
   return (
-    <div className="app">
-      <header>
-        <h1>WEATHER</h1>
-      </header>
-      <main>
-        <div className="search">
-          <input
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
-            placeholder="Írj be egy várost..."
-          />
-          <button onClick={search}>Keresés</button>
-        </div>
-        {info && (
-          <div className="result">
-            <h2>{info.city}</h2>
-            <p>Hőmérséklet: {info.temp}</p>
-            <p>Állapot: {info.condition}</p>
-          </div>
-        )}
-      </main>
-    </div>
+    <BrowserRouter>
+      <div className="app">
+        <header>
+          <SiteNavbar />
+        </header>
+
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/cities" element={<Cities />} />
+            <Route path="/cities/:id" element={<Details />} />
+            <Route path="/search" element={<Search />} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
   );
 }

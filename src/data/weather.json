@@ -1,0 +1,6 @@
+[
+  { "id": "budapest", "name": "Budapest", "temp": 5, "humidity": 78, "wind": 12, "icon": "☀️" },
+  { "id": "debrecen", "name": "Debrecen", "temp": 3, "humidity": 82, "wind": 8, "icon": "🌧️" },
+  { "id": "gyor", "name": "Győr", "temp": 4, "humidity": 75, "wind": 10, "icon": "⛅" },
+  { "id": "sopron", "name": "Sopron", "temp": 2, "humidity": 80, "wind": 6, "icon": "❄️" }
+]
